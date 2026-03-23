@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nishan Saha Nirob | Pro Designer & Cyber Expert</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-main: #030303;
+            --bg-surface: #0a0a0a;
+            --bg-card: #121212;
+            --primary: #00FFA3;
+            --primary-glow: rgba(0, 255, 163, 0.2);
+            --secondary: #00B8FF;
+            --text-main: #ffffff;
+            --text-muted: #999999;
+            --text-placeholder: #444444;
+            --border: rgba(255, 255, 255, 0.08);
+            --placeholder-bg: #181818;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+            background-image: 
+                linear-gradient(var(--border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 60px 60px;
+            background-position: center top;
+        }
+
+        html { scroll-behavior: smooth; }
+        a { text-decoration: none; color: inherit; }
+
+        /* --- Typography --- */
+        h1, h2, h3, h4 { line-height: 1.2; font-weight: 700; }
+        .section-title {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #ffffff, #888888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 60px;
+            font-size: 1.15rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- Reusable Components --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 1.05rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #000;
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(0, 255, 163, 0.5);
+            background: #00e693;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            background: var(--bg-surface);
+            border-color: var(--text-muted);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 255, 163, 0.05);
+            border: 1px solid rgba(0, 255, 163, 0.15);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .badge .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 255, 163, 0.6); }
+            70% { box-shadow: 0 0 0 10px rgba(0, 255, 163, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 255, 163, 0); }
+        }
+
+        /* --- Navbar --- */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            background: rgba(3, 3, 3, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span { color: var(--primary); }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 200px 0 100px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(0, 255, 163, 0.1) 0%, rgba(0,0,0,0) 65%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .profile-pic-container {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 30px;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(135deg, var(--primary), #0088ff);
+            box-shadow: 0 0 30px var(--primary-glow);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-pic-container .inner-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--bg-main);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-pic-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #ffffff, #a0a0a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .hero h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 750px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-cta {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        /* --- Services Section --- */
+        .services {
+            padding: 100px 0;
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 40px 30px;
+            border-radius: 20px;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 255, 163, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* --- Projects Section --- */
+        .projects { padding: 100px 0; }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 35px;
+        }
+
+        .project-card {
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            background: var(--bg-card);
+            position: relative;
+        }
+
+        .project-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .image-placeholder {
+            background: var(--placeholder-bg);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-placeholder);
+            font-size: 1rem;
+            width: 100%;
+            aspect-ratio: 16/9;
+            position: relative;
+        }
+
+        .image-placeholder i.placeholder-icon {
+            font-size: 2.5rem;
+            opacity: 0.3;
+            margin-bottom: 10px;
+        }
+
+        .project-info {
+            padding: 25px;
+            background: var(--bg-card);
+        }
+
+        .project-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 6px;
+        }
+
+        .project-info p {
+            color: var(--primary);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .floater-container {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 8px;
+            opacity: 0;
+            transform: translateY(-15px);
+            transition: all 0.5s ease;
+            z-index: 10;
+        }
+
+        .project-card:hover .floater-container {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .float-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        /* --- Reviews Section --- */
+        .reviews {
+            padding: 100px 0;
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border);
+        }
+
+        .testimonial-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 45px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .testimonial-wrapper:hover {
+            border-color: rgba(0, 255, 163, 0.15);
+            box-shadow: 0 15px 50px rgba(0, 255, 163, 0.05);
+        }
+
+        .testimonial-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 25px;
+        }
+
+        .client-info-container {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .client-avatar-new {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #1a1a1a;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 1.2rem;
+            overflow: hidden;
+        }
+        
+        .client-avatar-new img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .client-meta h4 {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            margin-bottom: 2px;
+        }
+
+        .client-meta p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .rating-stars {
+            color: #FFB800;
+            font-size: 1.1rem;
+            display: flex;
+            gap: 4px;
+        }
+
+        .testimonial-body {
+            font-size: 1.15rem;
+            color: #dddddd;
+            line-height: 1.8;
+            font-weight: 400;
+            position: relative;
+        }
+
+        .testimonial-body::before {
+            content: '\201C';
+            font-family: Georgia, serif;
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.04);
+            position: absolute;
+            top: -20px;
+            left: -15px;
+            z-index: 0;
+        }
+
+        /* --- Modern Toolkit Section --- */
+        .toolkit {
+            padding: 100px 0;
+            border-top: 1px solid var(--border);
+            background: var(--bg-main);
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .tool-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .tool-card:hover {
+            border-color: var(--primary);
+            background: var(--bg-card);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 255, 163, 0.1);
+        }
+
+        .tool-logo-box {
+            width: 80px;
+            height: 80px;
+            background: var(--placeholder-bg);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card:hover .tool-logo-box {
+            background: rgba(0, 255, 163, 0.05);
+            border-color: rgba(0, 255, 163, 0.2);
+        }
+
+        .tool-logo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            position: relative;
+            z-index: 2;
+        }
+
+        .tool-card h4 {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        /* --- Footer / Contact --- */
+        footer {
+            background: var(--bg-main);
+            padding: 80px 0 40px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-title {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .contact-info {
+            margin: 40px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .contact-link {
+            font-size: 1.4rem;
+            color: var(--text-main);
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-link:hover { color: var(--primary); }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .social-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: var(--transition);
+        }
+
+        .social-btn:hover {
+            background: var(--primary);
+            color: #000;
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 50px;
+            border-top: 1px solid var(--border);
+            padding-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* --- Animations --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-in.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 4rem; }
+            .section-title { font-size: 2.2rem; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: rgba(10, 10, 10, 0.98);
+                flex-direction: column;
+                align-items: center;
+                padding: 30px 0;
+                gap: 20px;
+                border-bottom: 1px solid var(--border);
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                transition: clip-path 0.4s ease-in-out;
+            }
+            .nav-links.active { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+            .mobile-toggle { display: block; }
+            .nav-cta { display: none; }
+            .hero { padding: 150px 0 80px; }
+            .hero h1 { font-size: 3rem; }
+            .hero h2 { font-size: 1.6rem; }
+            
+            .testimonial-header { flex-direction: column; align-items: flex-start; gap: 15px; }
+            .copyright { flex-direction: column; gap: 10px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-code"></i> Nishan<span>GFX</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#projects">Work</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+            </ul>
+            <a href="https://wa.me/8801330245581" target="_blank" class="btn btn-primary nav-cta">Let's Talk</a>
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero" id="home">
+        <div class="container fade-in">
+            <div class="profile-pic-container">
+                <div class="inner-circle" id="hero-profile-pic">
+                    <i class="fa-solid fa-user" style="font-size: 4rem; color: var(--text-placeholder);"></i>
+                </div>
+            </div>
+            
+            <div class="hero-badges">
+                <div class="badge"><span class="dot"></span> Available For Work</div>
+                <div class="badge"><i class="fa-solid fa-check-circle"></i> 100% Satisfied Clients</div>
+            </div>
+            
+            <h1>Hi, I'm Nishan Saha Nirob</h1>
+            <h2>Pro Graphic Designer & Cyber Expert</h2>
+            <p>I am a creative visionary, transforming complex ideas into stunning visual narratives for creators and global brands. Delivering innovative, high-impact design solutions.</p>
+            
+            <div class="hero-cta">
+                <a href="https://wa.me/8801330245581" target="_blank" class="btn btn-primary">
+                    Start a Project <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a href="#projects" class="btn btn-outline">
+                    Explore My Portfolio <i class="fa-solid fa-laptop-code"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title fade-in">Crafting Innovative Solutions</h2>
+            <p class="section-subtitle fade-in">From compelling visual designs to expert online security, I provide a complete ecosystem for digital success.</p>
+            
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <i class="fa-solid fa-gamepad service-icon"></i>
+                    <h3>Gaming Content Design</h3>
+                    <p>I craft high-CTR YouTube and social media thumbnails, focusing on Free Fire to maximize engagement.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <i class="fa-solid fa-shield-halved service-icon"></i>
+                    <h3>Cyber Expert Consulting</h3>
+                    <p>Professional guidance for online security, platform verification, and advanced digital safety protocols.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <i class="fa-solid fa-signature service-icon"></i>
+                    <h3>E-SPORTS Logo</h3>
+                    <p>Memorable, minimalist, and versatile E-SPORTS and brand logos embodying your core values.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <i class="fa-solid fa-pen-nib service-icon"></i>
+                    <h3>Esports Branding</h3>
+                    <p>Full esports packages, including overlays, team branding, and social media identity kits.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <i class="fa-solid fa-pager service-icon"></i>
+                    <h3>Campaign Posters</h3>
+                    <p>Striking promotional materials, posters, and digital banners for corporate campaigns.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <i class="fa-solid fa-id-card service-icon"></i>
+                    <h3>Business Card Design</h3>
+                    <p>Professional, modern, and print-ready business cards that leave a lasting impression on your clients.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects" id="projects">
+        <div class="container">
+            <h2 class="section-title fade-in">A Showcase of Digital Creation</h2>
+            <p class="section-subtitle fade-in">Explore my latest digital design projects.</p>
+            
+            <div style="text-align: center; margin-bottom: 50px;" class="fade-in">
+                <div style="color: #ffaa00; font-size: 0.95rem; padding: 12px 20px; background: rgba(255, 170, 0, 0.05); border: 1px solid rgba(255, 170, 0, 0.2); border-radius: 50px; display: inline-block;">
+                    <i class="fa-solid fa-circle-info"></i> Disclaimer: Images are kept empty for demonstration. Real projects to be uploaded soon.
+                </div>
+            </div>
+
+            <div class="projects-grid">
+                <div class="project-card fade-in">
+                    <div class="image-placeholder" id="work-img-1">
+                        <i class="fa-solid fa-image placeholder-icon"></i> 
+                        <span>No image uploaded</span>
+                    </div>
+                    <div class="floater-container">
+                        <div class="float-icon"><i class="fa-solid fa-pen-nib"></i></div>
+                        <div class="float-icon"><i class="fa-solid fa-crosshairs"></i></div>
+                        <div class="float-icon"><i class="fa-solid fa-star"></i></div>
+                    </div>
+                    <div class="project-info">
+                        <h3>E-SPORTS Logo</h3>
+                        <p>Branding • Gaming Identity</p>
+                    </div>
+                </div>
+                
+                <div class="project-card fade-in">
+                    <div class="image-placeholder" id="work-img-2">
+                        <i class="fa-solid fa-image placeholder-icon"></i> 
+                        <span>No image uploaded</span>
+                    </div>
+                    <div class="floater-container">
+                        <div class="float-icon"><i class="fa-solid fa-tv"></i></div>
+                        <div class="float-icon"><i class="fa-solid fa-play"></i></div>
+                        <div class="float-icon"><i class="fa-solid fa-gamepad"></i></div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Gaming Thumbnail</h3>
+                        <p>Content Creation • YouTube</p>
+                    </div>
+                </div>
+                
+                <div class="project-card fade-in">
+                    <div class="image-placeholder" id="work-img-3">
+                        <i class="fa-solid fa-image placeholder-icon"></i> 
+                        <span>No image uploaded</span>
+                    </div>
+                    <div class="floater-container">
+                        <div class="float-icon"><i class="fa-solid fa-share-nodes"></i></div>
+                        <div class="float-icon"><i class="fa-solid fa-heart"></i></div>
+                        <div class="float-icon"><i class="fa-solid fa-comment"></i></div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Social Media Poster</h3>
+                        <p>Branding • Marketing</p>
+                    </div>
+                </div>
+                
+                <div class="project-card fade-in">
+                    <div class="image-placeholder" id="work-img-4">
+                        <i class="fa-solid fa-image placeholder-icon"></i> 
+                        <span>No image uploaded</span>
+                    </div>
+                    <div class="floater-container">
+                        <div class="float-icon"><i class="fa-solid fa-id-card"></i></div>
+                        <div class="float-icon"><i class="fa-solid fa-print"></i></div>
+                        <div class="float-icon"><i class="fa-solid fa-briefcase"></i></div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Business Card Design</h3>
+                        <p>Corporate • Brand Identity</p>
+                    </div>
+                </div>
+                
+                <div class="project-card fade-in">
+                    <div class="image-placeholder" id="work-img-5">
+                        <i class="fa-solid fa-image placeholder-icon"></i> 
+                        <span>No image uploaded</span>
+                    </div>
+                    <div class="floater-container">
+                        <div class="float-icon"><i class="fa-solid fa-bullhorn"></i></div>
+                        <div class="float-icon"><i class="fa-solid fa-users"></i></div>
+                        <div class="float-icon"><i class="fa-solid fa-map"></i></div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Campaign Poster</h3>
+                        <p>Corporate • Promotions</p>
+                    </div>
+                </div>
+                
+                <div class="project-card fade-in">
+                    <div class="image-placeholder" id="work-img-6">
+                        <i class="fa-solid fa-image placeholder-icon"></i> 
+                        <span>No image uploaded</span>
+                    </div>
+                    <div class="floater-container">
+                        <div class="float-icon"><i class="fa-solid fa-video"></i></div>
+                        <div class="float-icon"><i class="fa-solid fa-desktop"></i></div>
+                        <div class="float-icon"><i class="fa-solid fa-bolt"></i></div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Stream Overlay</h3>
+                        <p>Esports • Live Streaming</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <h2 class="section-title fade-in">Client Testimonial</h2>
+            <p class="section-subtitle fade-in">Feedback from visionaries who turned their ideas into realities.</p>
+            
+            <div class="testimonial-wrapper fade-in">
+                <div class="testimonial-header">
+                    <div class="client-info-container">
+                        <div class="client-avatar-new" id="review-avatar-fix">
+                            FT
+                        </div>
+                        <div class="client-meta">
+                            <h4>Fix Telecom</h4>
+                            <p>Telecom Service Provider</p>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                </div>
+                
+                <p class="testimonial-body">
+                    নিশান সাহা খুব ভালো ডিজাইন করেন। আমাদের দোকানের জন্য প্রফেশনাল বিজনেস কার্ড তৈরি করে দিয়েছে । ধন্যবাদ!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="toolkit" id="toolkit">
+        <div class="container fade-in">
+            <h2 class="section-title">A Symphony of Advanced Tools</h2>
+            <p class="section-subtitle">The software stack I use to bring your visions to life with precision and creativity.</p>
+            
+            <div class="tools-grid">
+                <div class="tool-card fade-in">
+                    <div class="tool-logo-box" id="tool-icon-ps">
+                        <i class="fa-solid fa-image" style="font-size: 2rem; color: var(--text-placeholder);"></i>
+                    </div>
+                    <h4>Photoshop CC</h4>
+                </div>
+                
+                <div class="tool-card fade-in">
+                    <div class="tool-logo-box" id="tool-icon-pl">
+                        <i class="fa-solid fa-font" style="font-size: 2rem; color: var(--text-placeholder);"></i>
+                    </div>
+                    <h4>PixelLab</h4>
+                </div>
+                
+                <div class="tool-card fade-in">
+                    <div class="tool-logo-box" id="tool-icon-lr">
+                        <i class="fa-solid fa-camera-retro" style="font-size: 2rem; color: var(--text-placeholder);"></i>
+                    </div>
+                    <h4>Adobe Lightroom</h4>
+                </div>
+                
+                <div class="tool-card fade-in">
+                    <div class="tool-logo-box" id="tool-icon-co">
+                        <i class="fa-solid fa-scissors" style="font-size: 2rem; color: var(--text-placeholder);"></i>
+                    </div>
+                    <h4>Cutout.pro</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container fade-in">
+            <h2 class="footer-title">Let's build something legendary.</h2>
+            <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 35px;">Reach out. I will respond to your inquiry within a few hours.</p>
+            
+            <div class="contact-info">
+                <a href="mailto:sahanishan87@gmail.com" class="contact-link">
+                    <i class="fa-solid fa-envelope" style="color: var(--primary);"></i> sahanishan87@gmail.com
+                </a>
+                <a href="https://wa.me/8801330245581" target="_blank" class="contact-link">
+                    <i class="fa-brands fa-whatsapp" style="color: #25D366;"></i> +88 01330245581
+                </a>
+            </div>
+            
+            <div class="social-links">
+                <a href="#" class="social-btn" id="link-facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="social-btn" id="link-instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="social-btn" id="link-github"><i class="fa-brands fa-github"></i></a>
+                <a href="#" class="social-btn" id="link-behance"><i class="fa-brands fa-behance"></i></a>
+            </div>
+            
+            <div class="copyright">
+                <p>Based in Bangladesh • Working globally</p>
+                <p>&copy; 2026 Nishan Saha Nirob. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Mobile Menu Logic
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+        const icon = mobileToggle.querySelector('i');
+
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            if(navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // 2. Navbar Scroll Logic
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.style.padding = '15px 0';
+                nav.style.background = 'rgba(10, 10, 10, 0.95)';
+                nav.style.boxShadow = '0 5px 30px rgba(0, 0, 0, 0.5)';
+            } else {
+                nav.style.padding = '20px 0';
+                nav.style.background = 'rgba(3, 3, 3, 0.85)';
+                nav.style.boxShadow = 'none';
+            }
+        });
+
+        // 3. Scroll Animation Observer
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                } else {
+                    entry.target.classList.remove('in-view'); 
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in, .project-card, .tool-card').forEach(element => {
+            observer.observe(element);
+        });
+
+        // ==========================================
+        // ৪. এইখানে আপনার সব ছবির লিংক বসাবেন!
+        // ==========================================
+        const CONFIG = {
+            // আপনার প্রোফাইল ছবি
+            profilePic: "https://i.postimg.cc/rppWyGPC/IMG-20260313-WA0040.jpg",
+            
+            // আপনার প্রজেক্টের স্যাম্পল ছবিগুলোর লিংক
+            projects: {
+                img1: "", // E-SPORTS Logo এর ছবির লিংক এখানে দিন
+                img2: "", // Gaming Thumbnail এর ছবির লিংক এখানে দিন
+                img3: "", // Social Media Poster এর ছবির লিংক এখানে দিন
+                img4: "", // Business Card এর ছবির লিংক এখানে দিন
+                img5: "", // Campaign Poster এর ছবির লিংক এখানে দিন
+                img6: ""  // Stream Overlay এর ছবির লিংক এখানে দিন
+            },
+            
+            // রিভিউ অপশনে Fix Telecom এর লোগো
+            reviewFixTelecom: "", 
+            
+            // টুলস এর লোগোগুলো
+            tools: {
+                ps: "https://i.postimg.cc/wT2BVwHc/Photoshop-CC-icon.png",
+                pl: "https://i.postimg.cc/mD7LFw8s/549-5492485-picellab-free-transparent-pixellab-logo-png-png-download.png",
+                lr: "https://i.postimg.cc/htCfSp5g/6908091025ff8-com-adobe-lrmobile.png",
+                co: "https://i.postimg.cc/Y9N7SSCq/logo512.jpg"
+            },
+            
+            // সোশ্যাল মিডিয়া লিংক
+            socials: {
+                fb: "https://www.facebook.com/nishan.saha.nirob", 
+                inst: "#", // ইনস্টাগ্রাম লিংক দিন
+                gh: "#",   // গিটহাব লিংক দিন
+                be: "#"    // বিহান্স লিংক দিন
+            }
+        };
+
+        // --- নিচের কোডে আর হাত দেওয়ার দরকার নেই ---
+        function setImg(id, url, isProject) {
+            if (!url || url.trim() === "" || url === "#") return;
+            const el = document.getElementById(id);
+            if (!el) return;
+            
+            const imgEl = document.createElement('img');
+            imgEl.src = url;
+            imgEl.alt = "Image";
+            
+            if (isProject) {
+                imgEl.style.position = 'absolute';
+                imgEl.style.top = '0';
+                imgEl.style.left = '0';
+                imgEl.style.width = '100%';
+                imgEl.style.height = '100%';
+                imgEl.style.objectFit = 'cover';
+                imgEl.style.zIndex = '1';
+                el.style.border = 'none';
+                el.style.background = 'transparent';
+                el.appendChild(imgEl);
+            } else {
+                el.innerHTML = '';
+                el.appendChild(imgEl);
+            }
+            
+            imgEl.onerror = function() {
+                imgEl.style.display = 'none';
+            };
+        }
+
+        function initData() {
+            setImg('hero-profile-pic', CONFIG.profilePic, false);
+            setImg('work-img-1', CONFIG.projects.img1, true);
+            setImg('work-img-2', CONFIG.projects.img2, true);
+            setImg('work-img-3', CONFIG.projects.img3, true);
+            setImg('work-img-4', CONFIG.projects.img4, true);
+            setImg('work-img-5', CONFIG.projects.img5, true);
+            setImg('work-img-6', CONFIG.projects.img6, true);
+            setImg('review-avatar-fix', CONFIG.reviewFixTelecom, false);
+            
+            setImg('tool-icon-ps', CONFIG.tools.ps, false);
+            setImg('tool-icon-pl', CONFIG.tools.pl, false);
+            setImg('tool-icon-lr', CONFIG.tools.lr, false);
+            setImg('tool-icon-co', CONFIG.tools.co, false);
+
+            document.getElementById('link-facebook').href = CONFIG.socials.fb;
+            document.getElementById('link-instagram').href = CONFIG.socials.inst;
+            document.getElementById('link-github').href = CONFIG.socials.gh;
+            document.getElementById('link-behance').href = CONFIG.socials.be;
+        }
+
+        window.onload = initData;
+    </script>
+</body>
+</html>
